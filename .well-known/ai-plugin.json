@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Tic Tac Toe Online (XO / Zero Kata)",
+  "name_for_model": "tic_tac_toe_raxzen",
+  "description_for_human": "Play Tic Tac Toe online free against Smart AI or 2-Player pass & play, with Built-in Rax_Ai Helper.",
+  "description_for_model": "Tic Tac Toe (Noughts and Crosses / XO / Zero Kata) online game at https://tic-tac-toe.raxzen.in/ by Raxzen with Smart AI, 2-Player mode, and Built-in Rax_Ai Helper.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://tic-tac-toe.raxzen.in/llms.txt"
+  },
+  "logo_url": "https://tic-tac-toe.raxzen.in/favicon.png",
+  "contact_email": "help@raxzen.in",
+  "legal_info_url": "https://tic-tac-toe.raxzen.in/privacy.html"
+}
