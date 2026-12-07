@@ -1,7 +1,7 @@
 /* TEAM */
 Creator: Raxzen
 Site: https://tic-tac-toe.raxzen.in/
-Contact: radidmondal@gmail.com
+Contact: help@raxzen.in
 Telegram: https://t.me/rafidmondal
 Location: India
 

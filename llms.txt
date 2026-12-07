@@ -20,5 +20,5 @@ Tic Tac Toe (Noughts and Crosses) by Raxzen is a free, instant, zero-download 3x
 - [Sitemap](https://tic-tac-toe.raxzen.in/sitemap.xml) | [Image Sitemap](https://tic-tac-toe.raxzen.in/image-sitemap.xml) | [RSS Feed](https://tic-tac-toe.raxzen.in/feed.xml)
 
 ## Contact
-- Email: radidmondal@gmail.com
+- Email: help@raxzen.in
 - Telegram: https://t.me/rafidmondal
