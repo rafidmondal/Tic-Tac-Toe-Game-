@@ -260,6 +260,7 @@
   }
   .icon-btn:active{ background:rgba(201,162,75,0.2); border-color:var(--brass); }
   .icon-btn svg{ width:17px; height:17px; stroke:var(--text-main); }
+  .top-right{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
 
   .hud-center{
     flex:1; min-width:0;
@@ -267,22 +268,96 @@
     padding:0 6px;
   }
   .turn-value{
-    font-family:var(--serif); font-size:clamp(.82rem, 3.2vw, 1.02rem); font-weight:600;
-    color:var(--ivory); transition:color .2s ease;
+    font-family:var(--serif); font-size:clamp(.86rem, 3.4vw, 1.06rem); font-weight:700;
+    letter-spacing:.04em;
+    color:var(--ivory); transition:color .2s ease, text-shadow .2s ease;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center;
+  }
+  .turn-value.turn-x{
+    color:#ffd166;
+    text-shadow:0 0 12px rgba(255,209,102,0.8), 0 0 24px rgba(201,162,75,0.45);
+  }
+  .turn-value.turn-o{
+    color:#4ade80;
+    text-shadow:0 0 12px rgba(74,222,128,0.8), 0 0 24px rgba(34,197,94,0.45);
+  }
+  .hud-side{
+    flex:0 0 auto;
+    display:flex; align-items:center; gap:6px;
+  }
+  .win-count{
+    font-family:var(--serif);
+    font-size:.98rem;
+    font-weight:700;
+    color:var(--text-dim);
+    line-height:1;
+    min-width:12px;
+    text-align:center;
   }
   .score-group{
     flex:0 0 auto;
-    display:flex; flex-direction:row; align-items:center; gap:5px;
-    padding:4px 10px;
-    border:1px solid rgba(201,162,75,0.28);
+    display:flex; flex-direction:row; align-items:center; justify-content:center;
+    min-width:30px; height:30px;
+    padding:0 9px;
+    border:1.5px solid rgba(201,162,75,0.24);
     border-radius:10px;
     background:rgba(255,255,255,0.03);
+    opacity:0.45;
+    transform:scale(0.95);
+    transition:border-color .22s ease, box-shadow .22s ease, background .22s ease, opacity .22s ease, transform .22s ease;
   }
-  .score-group .name{ font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dim); font-weight:700; }
-  .score-group .value{ font-family:var(--serif); font-size:1rem; font-weight:700; color:var(--ivory); line-height:1; }
-  .score-group.x-group .value{ color:var(--brass); }
-  .score-group.o-group .value{ color:var(--ivory); }
+  .score-group.active-x{
+    opacity:1;
+    transform:scale(1.07);
+    border-color:#ffe082;
+    background:radial-gradient(circle at 50% 30%, rgba(255,218,110,0.34), rgba(201,162,75,0.16));
+    box-shadow:
+      0 0 12px rgba(255,209,102,0.85),
+      0 0 26px rgba(255,193,7,0.52),
+      inset 0 0 12px rgba(255,224,130,0.35);
+    animation:pulseGlowX 1.6s ease-in-out infinite;
+  }
+  .score-group.active-o{
+    opacity:1;
+    transform:scale(1.07);
+    border-color:#6ee7b7;
+    background:radial-gradient(circle at 50% 30%, rgba(74,222,128,0.34), rgba(22,163,74,0.16));
+    box-shadow:
+      0 0 12px rgba(74,222,128,0.85),
+      0 0 26px rgba(34,197,94,0.52),
+      inset 0 0 12px rgba(134,239,172,0.35);
+    animation:pulseGlowO 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseGlowX{
+    0%,100%{ box-shadow:0 0 10px rgba(255,209,102,0.75), 0 0 22px rgba(255,193,7,0.42), inset 0 0 10px rgba(255,224,130,0.28); }
+    50%{ box-shadow:0 0 16px rgba(255,224,130,1), 0 0 34px rgba(255,193,7,0.72), inset 0 0 14px rgba(255,240,180,0.45); }
+  }
+  @keyframes pulseGlowO{
+    0%,100%{ box-shadow:0 0 10px rgba(74,222,128,0.75), 0 0 22px rgba(34,197,94,0.42), inset 0 0 10px rgba(134,239,172,0.28); }
+    50%{ box-shadow:0 0 16px rgba(110,231,183,1), 0 0 34px rgba(34,197,94,0.72), inset 0 0 14px rgba(187,247,208,0.45); }
+  }
+  body.perf-low .score-group.active-x,
+  body.perf-low .score-group.active-o{ animation:none; }
+  .score-group .name{ font-size:.9rem; letter-spacing:.02em; text-transform:uppercase; color:var(--text-dim); font-weight:800; line-height:1; transition:color .2s, text-shadow .2s; }
+  .score-group.active-x .name{
+    color:#fff4c2;
+    text-shadow:0 0 10px rgba(255,215,100,1), 0 0 20px rgba(255,185,40,0.9);
+  }
+  .score-group.active-o .name{
+    color:#d1fae5;
+    text-shadow:0 0 10px rgba(74,222,128,1), 0 0 20px rgba(34,197,94,0.9);
+  }
+  .score-group .value{ font-family:var(--serif); font-size:1.04rem; font-weight:700; color:var(--ivory); line-height:1; transition:color .2s, text-shadow .2s; }
+  .score-group.x-group .value{ color:#ffd166; }
+  .score-group.o-group .value{ color:#4ade80; }
+  .score-group.active-x .value{
+    color:#fff8dc;
+    text-shadow:0 0 10px rgba(255,209,102,0.95);
+  }
+  .score-group.active-o .value{
+    color:#ecfdf5;
+    text-shadow:0 0 10px rgba(74,222,128,0.95);
+  }
 
   /* ---------------- BOARD ---------------- */
   .board-wrap{
@@ -788,20 +863,29 @@
       </button>
 
       <div class="hud-center">
-        <div class="score-group x-group">
-          <span class="name" id="x-label">X</span>
-          <span class="value" id="scoreX">0</span>
+        <div class="hud-side">
+          <div class="score-group x-group">
+            <span class="name" id="x-label">X</span>
+          </div>
+          <span class="win-count" id="scoreX">0</span>
         </div>
         <div class="turn-value" id="turn-value">—</div>
-        <div class="score-group o-group">
-          <span class="name" id="o-label">O</span>
-          <span class="value" id="scoreO">0</span>
+        <div class="hud-side">
+          <div class="score-group o-group">
+            <span class="name" id="o-label">O</span>
+          </div>
+          <span class="win-count" id="scoreO">0</span>
         </div>
       </div>
 
-      <button type="button" class="icon-btn" onclick="playTapSound(); resetGame()" title="Restart" aria-label="Restart round">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14.9-3M4 14a8 8 0 0 0 14.9 3"/></svg>
-      </button>
+      <div class="top-right">
+        <button type="button" class="icon-btn" onclick="playTapSound(); resetGame()" title="Restart" aria-label="Restart round">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14.9-3M4 14a8 8 0 0 0 14.9 3"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="fs-btn" onclick="playTapSound(); toggleFullscreen()" title="Fullscreen" aria-label="Toggle fullscreen">
+          <svg id="fs-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><polyline points="21 15 21 21 15 21"/><polyline points="3 9 3 3 9 3"/></svg>
+        </button>
+      </div>
     </div>
 
     <div class="board-wrap">
@@ -1018,6 +1102,26 @@ let winningLine = null;
 let winTimer = null;
 let aiTimer = null;
 let cellEls = [];
+const MAX_STARTER_STREAK = 3;
+const starterState = {
+  computer: { last: null, streak: 0 },
+  friend: { last: null, streak: 0 }
+};
+
+function pickRandomStarter(activeMode){
+  const st = starterState[activeMode] || starterState.computer;
+  let pick = Math.random() < 0.5 ? 'X' : 'O';
+  if(st.last && st.streak >= MAX_STARTER_STREAK && pick === st.last){
+    pick = st.last === 'X' ? 'O' : 'X';
+  }
+  if(pick === st.last){
+    st.streak++;
+  }else{
+    st.last = pick;
+    st.streak = 1;
+  }
+  return pick;
+}
 const SVG_X = '<svg class="mark-svg x-svg" viewBox="0 0 100 100" aria-label="X"><line class="x-line l1" x1="22" y1="22" x2="78" y2="78"/><line class="x-line l2" x1="78" y1="22" x2="22" y2="78"/></svg>';
 const SVG_O = '<svg class="mark-svg o-svg" viewBox="0 0 100 100" aria-label="O"><circle class="o-ring" cx="50" cy="50" r="30"/></svg>';
 
@@ -1046,6 +1150,8 @@ const boardEl        = document.getElementById('board');
 const turnValue       = document.getElementById('turn-value');
 const scoreXEl        = document.getElementById('scoreX');
 const scoreOEl        = document.getElementById('scoreO');
+const xGroupEl        = document.querySelector('.score-group.x-group');
+const oGroupEl        = document.querySelector('.score-group.o-group');
 const resultOverlay  = document.getElementById('result-overlay');
 const resultTitle    = document.getElementById('result-title');
 const resultSub      = document.getElementById('result-sub');
@@ -1101,7 +1207,7 @@ function makeMove(index) {
 
   if (gameActive && mode === 'computer' && currentPlayer === 'O') {
     if(aiTimer) clearTimeout(aiTimer);
-    aiTimer = setTimeout(computerMove, 460);
+    aiTimer = setTimeout(computerMove, 660 + Math.floor(Math.random() * 100));
   }
 }
 
@@ -1120,18 +1226,22 @@ function updateCell(index, player) {
 
 // ---------- Turn display ----------
 function updateTurnDisplay(){
+  const isX = currentPlayer === 'X';
   if(mode === 'computer'){
-    turnValue.textContent = currentPlayer === 'X' ? 'Your Move' : 'Computer Thinking…';
+    turnValue.textContent = isX ? 'Your Move' : 'AI Turn…';
   } else {
-    turnValue.textContent = `Player ${currentPlayer}'s Turn`;
+    turnValue.textContent = isX ? 'X Turn' : 'O Turn';
   }
-  turnValue.style.color = currentPlayer === 'X' ? 'var(--brass)' : 'var(--ivory)';
+  turnValue.classList.toggle('turn-x', isX);
+  turnValue.classList.toggle('turn-o', !isX);
+  if(xGroupEl) xGroupEl.classList.toggle('active-x', isX);
+  if(oGroupEl) oGroupEl.classList.toggle('active-o', !isX);
 }
 
 // --- 2. COMPUTER AI (Smart Logic — unchanged) ---
 function computerMove() {
   aiTimer = null;
-  if(!gameActive || mode !== 'computer') return;
+  if(!gameActive || mode !== 'computer' || currentPlayer !== 'O') return;
 
   let emptyCells = board.map((v, i) => v === '' ? i : null).filter(v => v !== null);
   let moveIndex;
@@ -1207,7 +1317,7 @@ function endGame(winner){
     subtitle = winner === 'X' ? 'A clean line, well played.' : 'The computer connected a line first.';
     markHtml = `<span class="mark ${winner.toLowerCase()}">${winner}</span>`;
   } else {
-    title = `Player ${winner} Wins`;
+    title = `${winner} Wins`;
     subtitle = 'Three in a row — round complete.';
     markHtml = `<span class="mark ${winner.toLowerCase()}">${winner}</span>`;
   }
@@ -1251,7 +1361,7 @@ function resetGame() {
   if(wl) wl.remove();
   board = ['', '', '', '', '', '', '', '', ''];
   gameActive = true;
-  currentPlayer = 'X';
+  currentPlayer = pickRandomStarter(mode);
   winningLine = null;
   resultOverlay.classList.remove('show');
 
@@ -1262,7 +1372,33 @@ function resetGame() {
   }
 
   updateTurnDisplay();
+
+  if (gameActive && mode === 'computer' && currentPlayer === 'O') {
+    aiTimer = setTimeout(computerMove, 720 + Math.floor(Math.random() * 100));
+  }
 }
+
+// ---------- Fullscreen toggle ----------
+const FS_EXP = '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><polyline points="21 15 21 21 15 21"/><polyline points="3 9 3 3 9 3"/>';
+const FS_EXT = '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><polyline points="14 20 14 14 20 14"/><polyline points="10 4 10 10 4 10"/>';
+function syncFsIcon(){
+  const ico = document.getElementById('fs-ico'), btn = document.getElementById('fs-btn');
+  const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if(ico) ico.innerHTML = on ? FS_EXT : FS_EXP;
+  if(btn) btn.title = on ? 'Exit Fullscreen' : 'Fullscreen';
+}
+function toggleFullscreen(){
+  try{
+    const el = document.documentElement;
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+    }else{
+      (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+    }
+  }catch(e){}
+}
+document.addEventListener('fullscreenchange', syncFsIcon);
+document.addEventListener('webkitfullscreenchange', syncFsIcon);
 
 // ---------- About modal ----------
 const aboutOverlay = document.getElementById('about-overlay');
